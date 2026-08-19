@@ -146,6 +146,7 @@ func TestDispatchDepartureRejectsOtherIDs(t *testing.T) {
 func TestWorkStartRequiresIsolation(t *testing.T) {
 	ctx := baseline()
 	ctx.Status = "assigned"
+	check(t).allowed(EvaluateWorkOrderCanStart(ctx))
 	ctx.Flags["turbine_isolated"] = false
 	checkDenied(t, "work_preconditions").denied(EvaluateWorkOrderCanStart(ctx))
 }

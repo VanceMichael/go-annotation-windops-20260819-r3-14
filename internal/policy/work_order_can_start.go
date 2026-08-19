@@ -12,10 +12,8 @@ func EvaluateWorkOrderCanStart(ctx Context) (Result, error) {
 	if ctx.Status != "assigned" {
 		return deny("work_state", "only assigned work can start"), nil
 	}
-	permitMissing := !ctx.Flags["permit_active"]
-	crewMissing := !ctx.Flags["crew_on_site"]
-	if permitMissing || crewMissing {
-		return deny("work_preconditions", "permit and crew arrival are required"), nil
+	if !ctx.Flags["permit_active"] || !ctx.Flags["crew_on_site"] || !ctx.Flags["turbine_isolated"] {
+		return deny("work_preconditions", "permit, crew arrival and turbine isolation are required"), nil
 	}
 	if ctx.Flags["stop_work"] {
 		return deny("stop_work", "a stop-work instruction is active"), nil
